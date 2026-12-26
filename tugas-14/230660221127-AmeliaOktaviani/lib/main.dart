@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -11,6 +10,7 @@ void main() {
 // ===============================
 // MODEL DATA BARANG
 // ===============================
+
 class Barang {
   final String id;
   final String nama;
@@ -40,6 +40,7 @@ class Barang {
 // ===============================
 // APLIKASI UTAMA
 // ===============================
+
 class AplikasiWarungApp extends StatelessWidget {
   const AplikasiWarungApp({super.key});
 
@@ -62,6 +63,7 @@ class AplikasiWarungApp extends StatelessWidget {
 // ===============================
 // HALAMAN DASHBOARD
 // ===============================
+
 class DashboardWarungPage extends StatefulWidget {
   const DashboardWarungPage({super.key});
 
@@ -128,6 +130,52 @@ class _DashboardWarungPageState
     }
 
     return 'Tersedia';
+  }
+
+  // KARTU RINGKASAN DASHBOARD
+  Widget _kartuRingkasan(
+    String judul,
+    int jumlah,
+    Color warna,
+    IconData ikon,
+  ) {
+    return Card(
+      elevation: 1,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          vertical: 12,
+          horizontal: 6,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              ikon,
+              color: warna,
+              size: 25,
+            ),
+            const SizedBox(height: 6),
+            Text(
+              jumlah.toString(),
+              style: TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.bold,
+                color: warna,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              judul,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   // TAMBAH DAN EDIT BARANG
@@ -198,6 +246,21 @@ class _DashboardWarungPageState
   Widget build(BuildContext context) {
     final warna = Theme.of(context).colorScheme;
 
+    // PERHITUNGAN RINGKASAN STOK
+    final totalBarang = daftarBarang.length;
+
+    final jumlahStokMenipis = daftarBarang
+        .where(
+          (barang) =>
+              barang.stok > 0 &&
+              barang.stok <= barang.batasStokMinimum,
+        )
+        .length;
+
+    final jumlahStokHabis = daftarBarang
+        .where((barang) => barang.stok == 0)
+        .length;
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Penjualan Warung'),
@@ -219,6 +282,40 @@ class _DashboardWarungPageState
                 const Text(
                   'Kelola data dan pantau kondisi stok barang.',
                 ),
+                const SizedBox(height: 16),
+
+                // KARTU RINGKASAN STOK
+                Row(
+                  children: [
+                    Expanded(
+                      child: _kartuRingkasan(
+                        'Total Barang',
+                        totalBarang,
+                        Colors.blue,
+                        Icons.inventory_2,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: _kartuRingkasan(
+                        'Stok Menipis',
+                        jumlahStokMenipis,
+                        Colors.orange,
+                        Icons.warning_amber,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: _kartuRingkasan(
+                        'Stok Habis',
+                        jumlahStokHabis,
+                        warna.error,
+                        Icons.remove_shopping_cart,
+                      ),
+                    ),
+                  ],
+                ),
+
                 const SizedBox(height: 16),
 
                 // MENAMPILKAN DAFTAR BARANG
@@ -259,7 +356,8 @@ class _DashboardWarungPageState
                                             fit: BoxFit.cover,
                                           )
                                         : Container(
-                                            color: warna.primaryContainer,
+                                            color:
+                                                warna.primaryContainer,
                                             child: Icon(
                                               Icons.inventory_2_outlined,
                                               color: warna
@@ -343,6 +441,7 @@ class _DashboardWarungPageState
 // ===============================
 // FORM TAMBAH DAN EDIT BARANG
 // ===============================
+
 class FormBarangDialog extends StatefulWidget {
   final Barang? barang;
 

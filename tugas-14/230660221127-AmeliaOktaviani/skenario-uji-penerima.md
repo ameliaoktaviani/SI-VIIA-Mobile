@@ -3,7 +3,10 @@
 **Aplikasi:** Penjualan Warung  
 **Perangkat pengujian:** HP Android  
 **Pelaksana pengujian:** Teman penguji  
-**Status:** Pengujian berhasil berdasarkan konfirmasi penguji.
+**Jumlah skenario:** 8
+**Status:** Seluruh skenario berhasil berdasarkan konfirmasi penguji.
+
+## 1. Hasil Pengujian
 
 | No. | Skenario Pengujian | Hasil yang Diharapkan | Hasil |
 |---|---|---|---|
@@ -16,8 +19,10 @@
 | 7 | Memeriksa barang dengan stok nol | Status barang tampil sebagai Habis | Berhasil |
 | 8 | Membuka aplikasi pada perangkat Android | Aplikasi berjalan dengan baik | Berhasil |
 
-## Kesimpulan
+## 2. Kesimpulan
 
-Berdasarkan konfirmasi teman penguji, aplikasi berhasil dijalankan dan skenario pengujian yang dicantumkan telah berhasil dilakukan pada perangkat Android.
+Berdasarkan konfirmasi teman penguji, seluruh delapan skenario pengujian berhasil dilakukan pada perangkat Android. Fitur utama aplikasi berjalan sesuai hasil yang diharapkan dalam skenario pengujian.
 
-Bukti pendukung berupa file APK dan screenshot aplikasi disimpan dalam folder `bukti-build`.
+Bukti pendukung berupa screenshot aplikasi dan dokumentasi pengujian disimpan dalam folder `bukti-build`.
+
+Pengujian ini tidak menggantikan pemeriksaan responsivitas pada berbagai ukuran layar maupun pemeriksaan aksesibilitas secara menyeluruh.

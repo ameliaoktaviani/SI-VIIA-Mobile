@@ -15,6 +15,8 @@ Pada Tugas 14, pengembangan difokuskan pada integrasi fitur, penyempurnaan UI/UX
 ## 2. Fitur Aplikasi
 
 - Menampilkan dashboard dan daftar barang.
+- Menampilkan ringkasan Total Barang, Stok Menipis, dan Stok Habis.
+- Memperbarui jumlah ringkasan secara otomatis ketika data barang berubah.
 - Menambahkan barang.
 - Mengubah data barang.
 - Menghapus barang dengan konfirmasi.
@@ -28,7 +30,9 @@ Aplikasi menggunakan model `Barang` sebagai model data bersama. Model tersebut m
 
 ID digunakan untuk mengenali barang ketika proses pengubahan dan penghapusan dilakukan.
 
-Alur utama aplikasi menghubungkan dashboard, daftar barang, formulir tambah dan ubah, validasi, serta proses penghapusan.
+Alur utama aplikasi menghubungkan dashboard, kartu ringkasan, daftar barang, formulir tambah dan ubah, validasi, serta proses penghapusan.
+
+Kartu ringkasan dashboard menghitung jumlah barang berdasarkan data yang tersedia pada daftar barang.
 
 Penjelasan lebih lengkap tersedia pada `ringkasan-integrasi.md`.
 
@@ -67,6 +71,8 @@ flutter pub get
 flutter run -d chrome
 ```
 
+Aplikasi telah berhasil dijalankan melalui Google Chrome.
+
 ## 6. Pengujian
 
 Perintah pemeriksaan:
@@ -76,12 +82,21 @@ flutter analyze
 flutter test
 ```
 
-Hasil pemeriksaan terakhir yang telah dilakukan:
+Hasil pemeriksaan terakhir:
 
-- `flutter analyze`: No issues found.
-- `flutter test`: 9 tes berhasil.
+| Pemeriksaan | Hasil |
+|---|---|
+| `flutter pub get` | Berhasil |
+| `flutter analyze` | No issues found! |
+| `flutter test` | 9 tes berhasil |
+| `flutter run -d chrome` | Berhasil dijalankan |
 
-## 7. Build Android
+Dashboard menampilkan data awal:
+- Total Barang: 4.
+- Stok Menipis: 1.
+- Stok Habis: 1.
+
+## 7. Build dan Pengujian Android
 
 Perintah untuk menghasilkan APK release:
 
@@ -93,7 +108,11 @@ Jika berhasil, file APK tersedia di:
 
 `build/app/outputs/flutter-apk/app-release.apk`
 
-Build Android belum berhasil dilakukan pada laptop pengembang karena Android SDK belum tersedia. Pengujian Android perlu dilanjutkan pada perangkat yang sudah memiliki Android SDK.
+Build APK release belum dilakukan pada laptop pengembang karena Android SDK belum tersedia dan keterbatasan ruang penyimpanan.
+
+Pengujian Android telah dilakukan menggunakan perangkat/laptop lain yang mendukung Android. Sebanyak 8 skenario pengujian fitur telah dikonfirmasi berhasil.
+
+Bukti pengujian Android disimpan pada folder `bukti-build`.
 
 ## 8. Dokumen Pendukung
 
@@ -104,14 +123,20 @@ Build Android belum berhasil dilakukan pada laptop pengembang karena Android SDK
 | `catatan-rilis.md` | Informasi candidate release |
 | `skenario-uji-penerima.md` | Langkah pengujian oleh penerima |
 | `quiz-pertemuan-14.md` | Jawaban quiz pertemuan 14 |
+| `bug-report.md` | Dokumentasi laporan bug |
+| `test-case.md` | Skenario pengujian |
+| `security-checklist.md` | Pemeriksaan keamanan |
+| `validasi-input.md` | Dokumentasi validasi input |
 | `refleksi.md` | Refleksi pengerjaan tugas |
+| `bukti-build/` | Bukti pemeriksaan dan pengujian aplikasi |
 
 ## 9. Batasan Project
 
-- Pengujian emulator Android dan build APK belum dilakukan pada laptop pengembang.
+- Build APK release belum dilakukan pada laptop pengembang karena belum tersedia Android SDK.
+- Pengujian Android telah dilakukan menggunakan perangkat/laptop lain.
 - Pengujian responsivitas dan aksesibilitas masih memerlukan pemeriksaan lanjutan.
 - Pengujian penerima belum seluruhnya dilaksanakan.
-- Penyimpanan data perlu disesuaikan dengan implementasi aktual pada project.
+- Data barang masih disimpan sementara di dalam list aplikasi dan belum menggunakan database permanen. Data dapat kembali ke kondisi awal ketika aplikasi dimulai ulang.
 
 ## 10. Deklarasi Penggunaan AI
 
